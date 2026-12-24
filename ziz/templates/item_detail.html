@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}{{ it.Название }}{% endblock %}{% block body %}
+<div class="head"><h1>{{ it.Название }}</h1>
+<div><a class="btn" href="{{ url_for('item_form', iid=it.КодИзделия) }}">Изменить</a>
+{% if it.Статус == 'В наличии' %}<a class="btn ghost" href="{{ url_for('sale_new', item=it.КодИзделия) }}">Продать</a>{% endif %}
+<form class="inline" method="post" action="{{ url_for('item_delete', iid=it.КодИзделия) }}" onsubmit="return confirm('Удалить изделие?')"><button class="btn danger">Удалить</button></form></div></div>
+<div class="two"><section><h2>Характеристики</h2><table class="kv">
+<tr><th>Артикул</th><td>{{ it.Артикул }}</td></tr><tr><th>УИН</th><td>{{ it.УИН }}</td></tr>
+<tr><th>Категория</th><td>{{ it.Категория }}</td></tr><tr><th>Материал</th><td>{{ it.Металл }} {{ it.Проба }} пробы, {{ it.ЦветМеталла|lower }}</td></tr>
+<tr><th>Размер</th><td>{{ it.Размер or '—' }}</td></tr><tr><th>Вес</th><td>{{ it.Вес|num }} г</td></tr>
+<tr><th>Цена закупки</th><td>{{ it.ЦенаЗакупки|money }}</td></tr><tr><th>Цена продажи</th><td><b>{{ it.ЦенаПродажи|money }}</b></td></tr>
+<tr><th>Статус</th><td>{{ it.Статус }}</td></tr>
+<tr><th>Поставка</th><td><a href="{{ url_for('supply_detail', did=it.НомерПоставки) }}">{{ it.НомерНакладной }}</a> от {{ it.ДатаПоставки|date }}, {{ it.Поставщик }}</td></tr></table></section>
+<section><h2>Вставки</h2>
+<table><tr><th>Камень</th><th>Тип</th><th class="r">Кол-во</th><th class="r">Масса, кт</th><th></th></tr>
+{% for v in stones %}<tr><td>{{ v.Название }} <span class="muted">({{ v.Цвет|lower }})</span></td><td>{{ v.ТипКамня }}</td><td class="r">{{ v.Количество }}</td><td class="r">{{ v.МассаКарат|num }}</td>
+<td><form class="inline" method="post" action="{{ url_for('stone_delete', vid=v.КодВставки) }}"><button class="link">убрать</button></form></td></tr>
+{% else %}<tr><td colspan="5" class="muted">Без вставок</td></tr>{% endfor %}</table>
+<form class="row" method="post" action="{{ url_for('stone_add', iid=it.КодИзделия) }}">
+<select name="stone">{% for c in all_stones %}<option value="{{ c.КодКамня }}">{{ c.Название }}</option>{% endfor %}</select>
+<input name="qty" type="number" min="1" placeholder="шт." style="width:70px" required><input name="carat" placeholder="карат" style="width:80px" required><button class="btn ghost">Добавить вставку</button></form></section></div>
+<h2>История продаж</h2>
+<table><tr><th>Чек</th><th>Дата</th><th class="r">Цена</th><th class="r">Скидка</th><th>Возврат</th></tr>
+{% for h in hist %}<tr><td><a href="{{ url_for('sale_detail', num=h.НомерЧека) }}">№{{ h.НомерЧека }}</a></td><td>{{ h.ДатаПродажи|date }}</td><td class="r">{{ h.Цена|money }}</td><td class="r">{{ h.Скидка|num }}%</td>
+<td>{% if h.ДатаВозврата %}{{ h.ДатаВозврата|date }} — {{ h.Причина }}{% else %}—{% endif %}</td></tr>
+{% else %}<tr><td colspan="5" class="muted">Изделие ещё не продавалось</td></tr>{% endfor %}</table>{% endblock %}

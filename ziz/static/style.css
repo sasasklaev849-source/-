@@ -1,0 +1,32 @@
+body{font-family:Arial,sans-serif;font-size:14px;margin:0;background:#fff;color:#000}
+.wrap{max-width:1000px;margin:0 auto;padding:0 15px}
+.top{background:#eee;border-bottom:1px solid #999}
+.bar{padding:10px 15px}
+.logo{font-size:20px;font-weight:bold;color:#000;text-decoration:none;display:block;margin-bottom:6px}
+nav a{margin-right:12px;color:#00e;text-decoration:underline}
+nav a.on{font-weight:bold}
+main{padding-top:15px;padding-bottom:30px}
+h1{font-size:22px}h2{font-size:17px;margin-top:20px}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #888;padding:4px 6px;text-align:left;vertical-align:top}
+th{background:#ddd}
+.r{text-align:right;white-space:nowrap}
+.muted{color:#666}.scroll{overflow-x:auto}.kv{width:auto}.kv th{width:160px}.sum td{background:#f3f3f3}
+.head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.btn{background:#ddd;border:1px solid #666;padding:4px 10px;font-size:14px;color:#000;text-decoration:none;cursor:pointer;display:inline-block}
+.btn.danger{color:#c00}
+.link{background:none;border:0;color:#c00;cursor:pointer;text-decoration:underline;padding:0}
+.inline{display:inline;margin:0}
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:15px}
+.card{border:1px solid #888;padding:8px 12px;min-width:170px}
+.card b{display:block;font-size:20px}.card small{color:#666}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:0 20px}
+.filters,.row{margin:8px 0}
+input,select{font-size:14px;padding:3px;border:1px solid #888}
+.form{max-width:600px}.form.wide{max-width:none}.form label{display:block;margin-bottom:8px}
+.form input,.form select{display:block;width:100%}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.tag{font-size:13px}.s-ok{color:green}.s-warn{color:#b60}.s-off{color:#777}
+.flash{border:1px solid #888;padding:6px 10px;margin-bottom:10px}.flash.ok{background:#dfd}.flash.err{background:#fdd}
+.total{font-size:16px}
+@media print{.top,.btn,details{display:none}}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Каталог{% endblock %}{% block body %}
+<div class="head"><h1>Каталог изделий</h1><a class="btn" href="{{ url_for('item_form') }}">+ Добавить изделие</a></div>
+<form class="filters" method="get">
+  <input name="q" value="{{ f.q }}" placeholder="Название, артикул или УИН">
+  <select name="cat"><option value="">Все категории</option>{% for c in cats %}<option value="{{ c.КодКатегории }}" {{ 'selected' if f.cat|string == c.КодКатегории|string }}>{{ c.Название }}</option>{% endfor %}</select>
+  <select name="mat"><option value="">Все материалы</option>{% for m in mats %}<option value="{{ m.КодМатериала }}" {{ 'selected' if f.mat|string == m.КодМатериала|string }}>{{ m.Металл }} {{ m.Проба }}, {{ m.Цвет|lower }}</option>{% endfor %}</select>
+  <select name="st"><option value="">Любой статус</option>{% for s in STATUSES %}<option {{ 'selected' if f.st == s }}>{{ s }}</option>{% endfor %}</select>
+  <button class="btn">Найти</button> <a href="{{ url_for('items') }}">сбросить</a>
+</form>
+<p class="muted">Найдено: {{ rows|length }}</p>
+<div class="scroll"><table><tr><th>Артикул</th><th>Изделие</th><th>Категория</th><th>Материал</th><th>Размер</th><th class="r">Вес, г</th><th class="r">Цена</th><th>Статус</th></tr>
+{% for r in rows %}<tr><td>{{ r.Артикул }}</td><td><a href="{{ url_for('item_detail', iid=r.КодИзделия) }}">{{ r.Изделие }}</a></td><td>{{ r.Категория }}</td>
+<td>{{ r.Металл }} {{ r.Проба }}, {{ r.ЦветМеталла|lower }}</td><td>{{ r.Размер or '—' }}</td><td class="r">{{ r.Вес|num }}</td><td class="r">{{ r.ЦенаПродажи|money }}</td>
+<td><span class="tag s-{{ {'В наличии':'ok','Резерв':'warn','Продано':'off'}[r.Статус] }}">{{ r.Статус }}</span></td></tr>
+{% else %}<tr><td colspan="8" class="muted">Ничего не найдено</td></tr>{% endfor %}</table></div>{% endblock %}

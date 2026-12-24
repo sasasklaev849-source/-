@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Возвраты{% endblock %}{% block body %}
+<h1>Возвраты</h1><p class="muted">Возврат оформляется на странице чека.</p>
+<div class="scroll"><table><tr><th>Дата</th><th>Чек</th><th>Изделие</th><th>Причина</th><th>Оформил</th><th class="r">Сумма</th></tr>
+{% for r in rows %}<tr><td>{{ r.ДатаВозврата|date }}</td><td><a href="{{ url_for('sale_detail', num=r.НомерЧека) }}">№{{ r.НомерЧека }}</a></td><td><a href="{{ url_for('item_detail', iid=r.КодИзделия) }}">{{ r.Артикул }} {{ r.Изделие }}</a></td><td>{{ r.Причина }}</td><td>{{ r.Оформил }}</td><td class="r">{{ r.Сумма|money }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">Возвратов нет</td></tr>{% endfor %}</table></div>{% endblock %}

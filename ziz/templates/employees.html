@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}Сотрудники{% endblock %}{% block body %}
+<h1>Сотрудники</h1>
+<div class="scroll"><table><tr><th>ФИО</th><th>Должность</th><th>Телефон</th><th>Принят</th><th class="r">Продаж</th><th class="r">Поставок</th><th class="r">Возвратов</th></tr>
+{% for r in rows %}<tr><td>{{ r.ФИО }}</td><td>{{ r.Должность }}</td><td>{{ r.Телефон }}</td><td>{{ r.ДатаПриема|date }}</td><td class="r">{{ r.Продаж }}</td><td class="r">{{ r.Поставок }}</td><td class="r">{{ r.Возвратов }}</td></tr>{% endfor %}</table></div>{% endblock %}

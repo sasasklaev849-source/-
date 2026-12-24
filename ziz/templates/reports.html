@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Отчёты{% endblock %}{% block body %}
+<h1>Отчёты</h1>
+<div class="cards"><div class="card"><b>{{ profit.Выручка|money }}</b><span>выручка по проданным позициям</span></div>
+<div class="card"><b>{{ ((profit.Выручка|float) - (profit.Себестоимость|float))|money }}</b><span>валовая прибыль (до возвратов)</span></div>
+<div class="card"><b>{{ ret|money if ret else '0 ₽' }}</b><span>возвращено клиентам</span></div></div>
+<div class="two"><section><h2>Выручка по категориям</h2><table><tr><th>Категория</th><th class="r">Позиций</th><th class="r">Выручка</th></tr>
+{% for r in by_cat %}<tr><td>{{ r.Категория }}</td><td class="r">{{ r.Продано }}</td><td class="r">{{ r.Выручка|money }}</td></tr>{% endfor %}</table>
+<h2>По сотрудникам</h2><table><tr><th>Сотрудник</th><th class="r">Чеков</th><th class="r">Выручка</th></tr>
+{% for r in by_emp %}<tr><td>{{ r.Сотрудник }}</td><td class="r">{{ r.Чеков }}</td><td class="r">{{ r.Выручка|money }}</td></tr>{% endfor %}</table></section>
+<section><h2>По месяцам</h2><table><tr><th>Месяц</th><th class="r">Чеков</th><th class="r">Выручка</th></tr>
+{% for r in by_month %}<tr><td>{{ r.m }}</td><td class="r">{{ r.n }}</td><td class="r">{{ r.s|money }}</td></tr>{% endfor %}</table>
+<h2>Остатки в наличии</h2><table><tr><th>Категория</th><th class="r">Шт.</th><th class="r">Закупка</th><th class="r">Розница</th></tr>
+{% for r in stock %}<tr><td>{{ r.Категория }}</td><td class="r">{{ r.Шт }}</td><td class="r">{{ r.Закупка|money }}</td><td class="r">{{ r.Розница|money }}</td></tr>{% endfor %}</table></section></div>{% endblock %}

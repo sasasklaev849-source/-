@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Продажи{% endblock %}{% block body %}
+<div class="head"><h1>Продажи</h1><a class="btn" href="{{ url_for('sale_new') }}">+ Оформить продажу</a></div>
+<p class="muted">Чеков: {{ rows|length }}, на сумму {{ total|money }}</p>
+<div class="scroll"><table><tr><th>Чек</th><th>Дата</th><th>Клиент</th><th>Продавец</th><th>Оплата</th><th class="r">Позиций</th><th class="r">Сумма</th></tr>
+{% for r in rows %}<tr><td><a href="{{ url_for('sale_detail', num=r.НомерЧека) }}">№{{ r.НомерЧека }}</a></td><td>{{ r.ДатаПродажи|date }}</td><td>{{ r.Клиент or '—' }}</td><td>{{ r.Продавец }}</td><td>{{ r.СпособОплаты }}</td><td class="r">{{ r.Позиций }}</td><td class="r">{{ r.ИтоговаяСумма|money }}</td></tr>{% endfor %}</table></div>{% endblock %}

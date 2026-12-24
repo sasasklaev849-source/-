@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ c.get('ФИО') or 'Новый клиент' }}</h1>
+<form method="post" class="form"><label>ФИО*<input name="fio" value="{{ c.get('ФИО') or '' }}" required></label>
+<div class="grid3"><label>Телефон*<input name="phone" value="{{ c.get('Телефон') or '' }}" required></label><label>Email<input name="email" value="{{ c.get('Email') or '' }}"></label>
+<label>Скидка, %*<input name="disc" value="{{ c.get('Скидка') if c.get('Скидка') is not none else 0 }}" required></label></div>
+<button class="btn">Сохранить</button> <a href="{{ url_for('clients') }}">Отмена</a></form>
+{% if c.get('КодКлиента') %}<form class="inline" method="post" action="{{ url_for('client_delete', cid=c.КодКлиента) }}" onsubmit="return confirm('Удалить клиента?')"><button class="btn danger">Удалить клиента</button></form>
+<h2>Покупки</h2><table><tr><th>Чек</th><th>Дата</th><th class="r">Сумма</th></tr>
+{% for r in purchases %}<tr><td><a href="{{ url_for('sale_detail', num=r.НомерЧека) }}">№{{ r.НомерЧека }}</a></td><td>{{ r.ДатаПродажи|date }}</td><td class="r">{{ r.ИтоговаяСумма|money }}</td></tr>
+{% else %}<tr><td colspan="3" class="muted">Покупок пока нет</td></tr>{% endfor %}</table>{% endif %}{% endblock %}

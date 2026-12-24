@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<h1>Обзор магазина</h1>
+<div class="cards">
+  <div class="card"><b>{{ st.stock }}</b><span>изделий в наличии</span><small>на {{ st.stock_sum|money }}</small></div>
+  <div class="card"><b>{{ st.sales }}</b><span>чеков продаж</span><small>выручка {{ st.revenue|money }}</small></div>
+  <div class="card"><b>{{ st.returns }}</b><span>возвратов</span><small>на {{ st.returns_sum|money }}</small></div>
+  <div class="card"><b>{{ st.clients }}</b><span>клиентов</span><small>в базе</small></div>
+</div>
+<p><a class="btn" href="{{ url_for('sale_new') }}">+ Оформить продажу</a> <a class="btn ghost" href="{{ url_for('item_form') }}">+ Новое изделие</a></p>
+<div class="two">
+<section><h2>Последние продажи</h2>
+<table><tr><th>Чек</th><th>Дата</th><th>Клиент</th><th>Продавец</th><th class="r">Сумма</th></tr>
+{% for r in last %}<tr><td><a href="{{ url_for('sale_detail', num=r.НомерЧека) }}">№{{ r.НомерЧека }}</a></td><td>{{ r.ДатаПродажи|date }}</td><td>{{ r.Клиент or 'без регистрации' }}</td><td>{{ r.Продавец }}</td><td class="r">{{ r.ИтоговаяСумма|money }}</td></tr>{% endfor %}</table></section>
+<section><h2>Новинки в наличии</h2>
+<table><tr><th>Артикул</th><th>Изделие</th><th class="r">Цена</th></tr>
+{% for r in fresh %}<tr><td>{{ r.Артикул }}</td><td><a href="{{ url_for('item_detail', iid=r.КодИзделия) }}">{{ r.Изделие }}</a></td><td class="r">{{ r.ЦенаПродажи|money }}</td></tr>{% endfor %}</table></section>
+</div>{% endblock %}

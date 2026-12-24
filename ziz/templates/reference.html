@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Справочники{% endblock %}{% block body %}
+<h1>Справочники</h1><div class="two"><section><h2>Категории</h2>
+<table><tr><th>Название</th><th>Описание</th><th class="r">Изделий</th></tr>{% for r in cats %}<tr><td>{{ r.Название }}</td><td>{{ r.Описание or '' }}</td><td class="r">{{ r.Изделий }}</td></tr>{% endfor %}</table>
+<h2>Материалы</h2><table><tr><th>Металл</th><th>Проба</th><th>Цвет</th><th class="r">Изделий</th></tr>{% for r in mats %}<tr><td>{{ r.Металл }}</td><td>{{ r.Проба }}</td><td>{{ r.Цвет }}</td><td class="r">{{ r.Изделий }}</td></tr>{% endfor %}</table></section>
+<section><h2>Камни</h2><table><tr><th>Название</th><th>Цвет</th><th>Тип</th><th class="r">Вставок</th></tr>{% for r in stones %}<tr><td>{{ r.Название }}</td><td>{{ r.Цвет }}</td><td>{{ r.ТипКамня }}</td><td class="r">{{ r.Вставок }}</td></tr>{% endfor %}</table></section></div>{% endblock %}

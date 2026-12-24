@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Поставки{% endblock %}{% block body %}
+<h1>Поставки</h1>
+<div class="scroll"><table><tr><th>Накладная</th><th>Дата</th><th>Поставщик</th><th>Принял</th><th class="r">Изделий</th><th class="r">Сумма</th></tr>
+{% for r in rows %}<tr><td><a href="{{ url_for('supply_detail', did=r.КодПоставки) }}">{{ r.НомерНакладной }}</a></td><td>{{ r.ДатаПоставки|date }}</td><td>{{ r.Поставщик }}</td><td>{{ r.Принял }}</td><td class="r">{{ r.Изделий }}</td><td class="r">{{ r.Сумма|money }}</td></tr>{% endfor %}</table></div>
+<h2>Поставщики</h2>
+<div class="scroll"><table><tr><th>Название</th><th>ИНН</th><th>Телефон</th><th>Адрес</th></tr>
+{% for s in sup %}<tr><td>{{ s.Название }}</td><td>{{ s.ИНН }}</td><td>{{ s.Телефон }}</td><td>{{ s.Адрес }}</td></tr>{% endfor %}</table></div>{% endblock %}

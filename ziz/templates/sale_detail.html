@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Чек №{{ sale.НомерЧека }}{% endblock %}{% block body %}
+<div class="head"><h1>Чек №{{ sale.НомерЧека }}</h1><button class="btn ghost" onclick="window.print()">Печать</button></div>
+<table class="kv"><tr><th>Дата</th><td>{{ sale.ДатаПродажи|date }}</td></tr><tr><th>Клиент</th><td>{{ sale.Клиент or 'без регистрации' }}</td></tr>
+<tr><th>Продавец</th><td>{{ sale.Продавец }}</td></tr><tr><th>Оплата</th><td>{{ sale.СпособОплаты }}</td></tr></table>
+<h2>Позиции</h2>
+<table><tr><th>Артикул</th><th>Изделие</th><th class="r">Прайс</th><th class="r">Скидка</th><th class="r">Цена</th><th>Возврат</th></tr>
+{% for p in pos %}<tr><td>{{ p.Артикул }}</td><td><a href="{{ url_for('item_detail', iid=p.КодИзделия) }}">{{ p.Изделие }}</a></td><td class="r">{{ p.ЦенаПродажи|money }}</td><td class="r">{{ p.Скидка|num }}%</td><td class="r">{{ p.Цена|money }}</td>
+<td>{% if p.КодВозврата %}{{ p.ДатаВозврата|date }}: {{ p.Причина }} ({{ p.СуммаВозврата|money }})
+{% else %}<details><summary>оформить</summary><form method="post" action="{{ url_for('make_return', pid=p.КодПозиции) }}" class="row">
+<input name="reason" placeholder="Причина возврата" required><select name="emp">{% for e in emps %}<option value="{{ e.КодСотрудника }}">{{ e.ФИО }}</option>{% endfor %}</select><button class="btn ghost">Вернуть</button></form></details>{% endif %}</td></tr>{% endfor %}
+<tr class="sum"><td colspan="4">Итого</td><td class="r"><b>{{ sale.ИтоговаяСумма|money }}</b></td><td></td></tr></table>{% endblock %}

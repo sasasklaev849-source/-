@@ -1,0 +1,13 @@
+﻿-- Схема БД «Ювелирный магазин» (Access SQL). Один оператор на строку.
+CREATE TABLE [Поставщик] ([КодПоставщика] COUNTER PRIMARY KEY, [Название] TEXT(100) NOT NULL, [ИНН] TEXT(12) NOT NULL, [Телефон] TEXT(20) NOT NULL, [Адрес] TEXT(150) NOT NULL)
+CREATE TABLE [Сотрудник] ([КодСотрудника] COUNTER PRIMARY KEY, [ФИО] TEXT(100) NOT NULL, [Должность] TEXT(50) NOT NULL, [Телефон] TEXT(20) NOT NULL, [ДатаПриема] DATETIME NOT NULL)
+CREATE TABLE [Клиент] ([КодКлиента] COUNTER PRIMARY KEY, [ФИО] TEXT(100) NOT NULL, [Телефон] TEXT(20) NOT NULL, [Email] TEXT(80), [Скидка] DOUBLE NOT NULL)
+CREATE TABLE [Категория] ([КодКатегории] COUNTER PRIMARY KEY, [Название] TEXT(50) NOT NULL, [Описание] TEXT(200))
+CREATE TABLE [Материал] ([КодМатериала] COUNTER PRIMARY KEY, [Металл] TEXT(30) NOT NULL, [Проба] TEXT(10) NOT NULL, [Цвет] TEXT(30) NOT NULL)
+CREATE TABLE [Камень] ([КодКамня] COUNTER PRIMARY KEY, [Название] TEXT(50) NOT NULL, [Цвет] TEXT(30) NOT NULL, [ТипКамня] TEXT(40) NOT NULL)
+CREATE TABLE [Поставка] ([КодПоставки] COUNTER PRIMARY KEY, [КодПоставщика] LONG NOT NULL, [КодСотрудника] LONG NOT NULL, [НомерНакладной] TEXT(30) NOT NULL, [ДатаПоставки] DATETIME NOT NULL, [Сумма] CURRENCY NOT NULL)
+CREATE TABLE [Изделие] ([КодИзделия] COUNTER PRIMARY KEY, [КодКатегории] LONG NOT NULL, [КодМатериала] LONG NOT NULL, [КодПоставки] LONG NOT NULL, [УИН] TEXT(20) NOT NULL, [Артикул] TEXT(20) NOT NULL, [Название] TEXT(120) NOT NULL, [Размер] TEXT(20), [Вес] DOUBLE NOT NULL, [ЦенаЗакупки] CURRENCY NOT NULL, [ЦенаПродажи] CURRENCY NOT NULL, [Статус] TEXT(20) NOT NULL)
+CREATE TABLE [ВставкаИзделия] ([КодВставки] COUNTER PRIMARY KEY, [КодИзделия] LONG NOT NULL, [КодКамня] LONG NOT NULL, [Количество] LONG NOT NULL, [МассаКарат] DOUBLE NOT NULL)
+CREATE TABLE [Продажа] ([НомерЧека] COUNTER PRIMARY KEY, [КодКлиента] LONG, [КодСотрудника] LONG NOT NULL, [ДатаПродажи] DATETIME NOT NULL, [СпособОплаты] TEXT(30) NOT NULL, [ИтоговаяСумма] CURRENCY NOT NULL)
+CREATE TABLE [ПозицияПродажи] ([КодПозиции] COUNTER PRIMARY KEY, [НомерЧека] LONG NOT NULL, [КодИзделия] LONG NOT NULL, [Цена] CURRENCY NOT NULL, [Скидка] DOUBLE NOT NULL)
+CREATE TABLE [Возврат] ([КодВозврата] COUNTER PRIMARY KEY, [КодПозиции] LONG NOT NULL, [КодСотрудника] LONG NOT NULL, [ДатаВозврата] DATETIME NOT NULL, [Причина] TEXT(150) NOT NULL, [Сумма] CURRENCY NOT NULL)

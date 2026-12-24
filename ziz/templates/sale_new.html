@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block title %}Новая продажа{% endblock %}{% block body %}
+<h1>Оформление продажи</h1>
+<form method="post" class="form wide">
+<div class="grid3"><label>Клиент<select name="client" id="client"><option value="" data-d="0">Без регистрации</option>
+{% for c in clients %}<option value="{{ c.КодКлиента }}" data-d="{{ c.Скидка|num }}">{{ c.ФИО }} (скидка {{ c.Скидка|num }}%)</option>{% endfor %}</select></label>
+<label>Продавец<select name="emp">{% for e in emps %}<option value="{{ e.КодСотрудника }}">{{ e.ФИО }} — {{ e.Должность }}</option>{% endfor %}</select></label>
+<label>Оплата<select name="pay">{% for p in PAYMENTS %}<option>{{ p }}</option>{% endfor %}</select></label></div>
+<h2>Изделия в наличии</h2>
+<div class="scroll"><table><tr><th></th><th>Артикул</th><th>Изделие</th><th>Материал</th><th class="r">Цена</th></tr>
+{% for r in stock %}<tr><td><input type="checkbox" name="item" value="{{ r.КодИзделия }}" data-p="{{ r.ЦенаПродажи|int }}" {{ 'checked' if pre == r.КодИзделия }}></td>
+<td>{{ r.Артикул }}</td><td>{{ r.Изделие }}</td><td>{{ r.Металл }} {{ r.Проба }}</td><td class="r">{{ r.ЦенаПродажи|money }}</td></tr>{% endfor %}</table></div>
+<p class="total">Итого к оплате: <b id="total">0 ₽</b></p>
+<button class="btn">Оформить чек</button> <a href="{{ url_for('sales') }}">Отмена</a></form>
+<script>
+const fmt = v => v.toLocaleString('ru-RU') + ' ₽';
+function calc(){ const d = +document.querySelector('#client option:checked').dataset.d.replace(',', '.');
+  let t = 0; document.querySelectorAll('input[name=item]:checked').forEach(c => t += Math.round(+c.dataset.p * (1 - d/100)));
+  document.getElementById('total').textContent = fmt(t); }
+document.addEventListener('change', calc); calc();
+</script>{% endblock %}

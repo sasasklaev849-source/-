@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ 'Изменение изделия' if it.get('КодИзделия') else 'Новое изделие' }}</h1>
+<form method="post" class="form">
+<label>Название*<input name="name" value="{{ it.get('Название') or '' }}" required></label>
+<div class="grid2"><label>Артикул*<input name="art" value="{{ it.get('Артикул') or '' }}" required></label>
+<label>УИН*<input name="uin" value="{{ it.get('УИН') or '' }}" required></label></div>
+<div class="grid2"><label>Категория*<select name="cat">{% for c in cats %}<option value="{{ c.КодКатегории }}" {{ 'selected' if it.get('КодКатегории')|string == c.КодКатегории|string }}>{{ c.Название }}</option>{% endfor %}</select></label>
+<label>Материал*<select name="mat">{% for m in mats %}<option value="{{ m.КодМатериала }}" {{ 'selected' if it.get('КодМатериала')|string == m.КодМатериала|string }}>{{ m.Металл }} {{ m.Проба }}, {{ m.Цвет|lower }}</option>{% endfor %}</select></label></div>
+<label>Поставка*<select name="dlv">{% for d in dlvs %}<option value="{{ d.КодПоставки }}" {{ 'selected' if it.get('КодПоставки')|string == d.КодПоставки|string }}>{{ d.НомерНакладной }} от {{ d.ДатаПоставки|date }}</option>{% endfor %}</select></label>
+<div class="grid3"><label>Размер<input name="size" value="{{ it.get('Размер') or '' }}"></label>
+<label>Вес, г*<input name="weight" value="{{ it.get('Вес') or '' }}" required></label>
+<label>Статус*<select name="status">{% for s in STATUSES %}<option {{ 'selected' if it.get('Статус') == s }}>{{ s }}</option>{% endfor %}</select></label></div>
+<div class="grid2"><label>Цена закупки, ₽*<input name="buy" value="{{ it.get('ЦенаЗакупки') or '' }}" required></label>
+<label>Цена продажи, ₽*<input name="sell" value="{{ it.get('ЦенаПродажи') or '' }}" required></label></div>
+<button class="btn">Сохранить</button> <a href="{{ url_for('items') }}">Отмена</a></form>{% endblock %}
